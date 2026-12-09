@@ -7,7 +7,7 @@ lint:
 	#pylint src
 
 # liy ki swiv lan vle di ke, le mwen tape `make blt` lap fe sa ki nesese pou ni `black` ni `lint` 
-blt: black lint
+# blt: black lint
 
 # liy ki swiv lan vle di ke, black lint ak blt pa produi ankenn fichye
 .PHONY: black lint blt
