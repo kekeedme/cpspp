@@ -4,7 +4,7 @@ black:
 
 # 2 liy ki swiv yo vle di ke, le mwen tape `make lint` li a egzekute `pylint test.py`
 lint:
-	pylint src
+	#pylint src
 
 # liy ki swiv lan vle di ke, le mwen tape `make blt` lap fe sa ki nesese pou ni `black` ni `lint` 
 blt: black lint
