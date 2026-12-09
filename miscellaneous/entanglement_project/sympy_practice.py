@@ -37,3 +37,14 @@ print(point)
 # Defining matrices
 mat = sp.Matrix([[1, 2], [3, 4]])
 print(mat)
+# print(sp.latex(mat)) # gets the latex code
+print(mat.det())  # gets the determinant
+print(mat.inv())  # gets the inverse
+
+# ODEs
+# suppose we have the second order differential equation d**2f(t)/dt**2= f(t)
+func = sp.Function("f")
+time = sp.symbols("t")
+odiff_eq = sp.Eq(func(time).diff(time, time), func(time))
+solution = sp.dsolve(odiff_eq, func(time))
+print(solution)
