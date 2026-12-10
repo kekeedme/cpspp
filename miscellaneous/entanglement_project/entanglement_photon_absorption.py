@@ -52,4 +52,25 @@ identity_photonic = (
 print(identity_photonic)
 
 # Now we will define the entangled photon ansatz
-PHI = (1/np.sqrt(2)) * (Early_Late + Late_Early) #entangled photonic wavefunction
+PHI = (1 / np.sqrt(2)) * (Early_Late + Late_Early)  # entangled photonic wavefunction
+# ----------------------------------------------------------------------------------
+# We will now build the atomic subsystem. We are interested in a two level system for two non-interacting atoms
+# We first define the atomic basis for |g> and |e> that define ground and excited state
+ground = np.array([1, 0]).transpose()
+excited = np.array([0, 1]).transpose()
+g_ground = np.kron(ground, ground)  # both atoms in the ground state
+e_excited = np.kron(excited, excited)  # both atoms in the excited state
+ground_excited = np.kron(
+    ground, excited
+)  # one atom in the ground state the other in the excited state
+excited_ground = np.kron(
+    excited, ground
+)  # one atom in the ground state the other in the excited state
+
+identity_atomic = (
+    np.outer(g_ground, g_ground)
+    + np.outer(e_excited, e_excited)
+    + np.outer(ground_excited, ground_excited)
+    + np.outer(excited_ground, excited_ground)
+)  # Here we build the identity matrix of the atomic subsystem just to check that we properly build the system
+print(identity_atomic)
