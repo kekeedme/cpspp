@@ -27,9 +27,29 @@ absorbed_late = np.kron(
 early_absorbed = np.kron(
     early_basis, absorbed_basis
 )  # early photon remains, late photon absorbed, will be used in Hamiltonian
+
+absorbed_early = np.kron(
+    absorbed_basis, early_basis
+)  # first photon absorbed second photon which came early remains
+late_absorbed = np.kron(
+    late_basis, absorbed_basis
+)  # first photon is "late" second photon which came early gets abosrbed
 absorbed_absorbed = np.kron(
     absorbed_basis, absorbed_basis
 )  # both photons are abosrbed, will be used in Hamiltonian
 
-#identity_photonic = np.outer(E_early,E_early) + np.outer(L_late,L_late) + np.outer(E_early,L_late) + np.outer(Early_Late,Early_Late) + np.outer(L_late,E_early) + np.outer(E_early,Early_Late)
-#print (identity_photonic)
+identity_photonic = (
+    np.outer(E_early, E_early)
+    + np.outer(L_late, L_late)
+    + np.outer(absorbed_absorbed, absorbed_absorbed)
+    + np.outer(absorbed_late, absorbed_late)
+    + np.outer(early_absorbed, early_absorbed)
+    + np.outer(absorbed_early, absorbed_early)
+    + np.outer(late_absorbed, late_absorbed)
+    + np.outer(Early_Late, Early_Late)
+    + np.outer(Late_Early, Late_Early)
+)  # Here we build the identity matrix of the photonic subsystem just to check that we properly build the system
+print(identity_photonic)
+
+# Now we will define the entangled photon ansatz
+PHI = (1/np.sqrt(2)) * (Early_Late + Late_Early) #entangled photonic wavefunction
