@@ -3,6 +3,7 @@ we investigate the absorption of two-entangled photons by non-interacting atoms,
 we will mainly use sympy to start"""
 
 import sympy as sp
+from sympy import pretty_print # to print matrices vertically
 
 # In this section we will build the photonic sub-system
 # We define the basis states for photons as |E>, |L> and |O> to mean states in which
@@ -50,10 +51,11 @@ identity_photonic = (
     + sp.transpose(Late_Early) * Late_Early
 )  # Here we build the identity matrix of the photonic subsystem just
 # to check that we properly build the system
-print(identity_photonic)
+pretty_print(identity_photonic)
 
 # Now we will define the entangled photon ansatz
 PHI = (1 / sp.sqrt(2)) * (Early_Late + Late_Early)  # entangled photonic wavefunction
+
 # ----------------------------------------------------------------------------------
 # We will now build the atomic subsystem. We are interested in a two level system for
 # two non-interacting atoms
@@ -76,4 +78,4 @@ identity_atomic = (
     + sp.transpose(excited_ground) * excited_ground
 )  # Here we build the identity matrix of the atomic subsystem just to check that
 # we properly build the system
-print(identity_atomic)
+pretty_print(identity_atomic)
