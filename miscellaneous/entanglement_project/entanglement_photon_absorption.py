@@ -1,7 +1,7 @@
 """ This file will contain the calculations needed for the project in which
 we investigate the absorption of two-entangled photons by non-interacting atoms"""
 
-import sympy as sp
+#import sympy as sp
 import numpy as np
 
 # In this section we will build the photonic sub-system
